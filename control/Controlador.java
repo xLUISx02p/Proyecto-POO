@@ -1,25 +1,31 @@
 package control;
 
 import modelo.Curso;
+import modelo.GradoAcademico;
+import modelo.Profesor;
 
 public class Controlador {
     
     //atributos
 
-    private GestorCursos cursos; //representa la relacion
+    private GestorCursos cursos; 
+    private GestorProfesor profesores;
 
     //Metodos
 
     public Controlador() {
         cursos= new GestorCursos(); 
+        profesores= new GestorProfesor();
     }    
+
+    // Metodos de Cursos
 
     public boolean agregar(String codigo, String nombre, int creditos){
         Curso nuevo= new  Curso(codigo, nombre, creditos);
         return cursos.agregarCurso(nuevo);
     }
 
-    public Curso busca(String codigoCurso){
+    public Curso buscar(String codigoCurso){
         return cursos.buscarCurso(codigoCurso);
     }
 
@@ -29,5 +35,20 @@ public class Controlador {
 
     public String mostrarCursos(){
         return cursos.toString();
+    }
+
+    //Metodos Profesores
+
+    public boolean agregarProfesor(int id, String nombre, String correo, GradoAcademico grado){
+        Profesor nuevoProfesor= new Profesor(id,nombre,correo,grado);
+        return profesores.agregarProfesor(nuevoProfesor);
+    }
+
+    public Profesor buscarProfesor(int id){
+        return profesores.buscarProfesor(id);
+    }
+
+    public String listarProfesoresPorGradoAcademico(GradoAcademico grado){
+        return profesores.listarProfesoresPorGradoAcademico(grado);
     }
 }
