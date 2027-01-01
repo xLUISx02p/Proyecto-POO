@@ -10,13 +10,29 @@ public class Controlador {
 
     private GestorCursos cursos; 
     private GestorProfesor profesores;
+    private GestorEntradas entrada;
 
     //Metodos
 
     public Controlador() {
         cursos= new GestorCursos(); 
         profesores= new GestorProfesor();
+        entrada= new GestorEntradas();
     }    
+
+    //metodos de entradas
+    
+    public String pedirTexto(String mensaje){
+        return entrada.pedirTexto(mensaje);
+    }
+
+    public int pedirEntero(String mensaje){
+        return entrada.pedirEntero(mensaje);
+    }
+
+    public GradoAcademico pedirGradoAcademico(String mensaje){
+        return entrada.pedirGradoAcademico(mensaje);
+    }
 
     // Metodos de Cursos
 

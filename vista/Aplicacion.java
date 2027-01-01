@@ -1,6 +1,5 @@
 package vista;
 
-import control.GestorEntradas;
 import modelo.GradoAcademico;
 import modelo.Profesor;
 import control.Controlador;
@@ -8,7 +7,6 @@ import control.Controlador;
 public class Aplicacion {
     public static void main(String[] args) {
 
-        GestorEntradas entrada;
         Controlador acceso;
 
         boolean menu;
@@ -25,9 +23,6 @@ public class Aplicacion {
 
         menu=true;
         acceso= new Controlador();
-        entrada= new  GestorEntradas();
-
-        acceso.agregarProfesor(1, "Luis", "Luis@gmail", GradoAcademico.Doctorado);
 
         System.out.println("-------Bienvenido al gestor de la Academia Horizonte-------");
         System.out.println();
@@ -40,7 +35,7 @@ public class Aplicacion {
             System.out.println("0 Para cerrar el programa");
             System.out.println();
 
-            opcionPrincipal= entrada.pedirEntero("Introduce el numero de opcion que deseas usar: ");
+            opcionPrincipal= acceso.pedirEntero("Introduce el numero de opcion que deseas usar: ");
 
             switch (opcionPrincipal) {
 
@@ -65,7 +60,7 @@ public class Aplicacion {
                     System.out.println("3 Para listar los profesores por grado académico");
                     System.out.println("0 Para salir del gestor de profesores");
                     System.out.println();
-                    opcionProfesores= entrada.pedirEntero("Introduce el numero de opcion que deseas usar: ");
+                    opcionProfesores= acceso.pedirEntero("Introduce el numero de opcion que deseas usar: ");
                     System.out.println();
                     switch (opcionProfesores) {
                         case 0:
@@ -73,13 +68,13 @@ public class Aplicacion {
                             break;
 
                         case 1:
-                            nombreProfesor= entrada.pedirTexto("Introduce el nombre del profesor: ");
+                            nombreProfesor= acceso.pedirTexto("Introduce el nombre del profesor: ");
                             System.out.println();
-                            idProfesor= entrada.pedirEntero("Introduce el ID del profesor: ");
+                            idProfesor= acceso.pedirEntero("Introduce el ID del profesor: ");
                             System.out.println();
-                            correoProfesor= entrada.pedirTexto("Introduce el correo del profesor: ");
+                            correoProfesor= acceso.pedirTexto("Introduce el correo del profesor: ");
                             System.out.println();
-                            grado= entrada.pedirGradoAcademico("Introduce el grado academico del profesor");
+                            grado= acceso.pedirGradoAcademico("Introduce el grado academico del profesor");
                             if (acceso.agregarProfesor(idProfesor, nombreProfesor, correoProfesor, grado)){
                                 System.out.println("Se añadio al profesor correctamente");
                             }
@@ -89,18 +84,18 @@ public class Aplicacion {
                             break;
                 
                         case 2:
-                            idProfesor= entrada.pedirEntero("Introduce el ID del profesor para buscarlo: ");
+                            idProfesor= acceso.pedirEntero("Introduce el ID del profesor para buscarlo: ");
                             profesor= acceso.buscarProfesor(idProfesor);
                             if (profesor==null){
                                 System.out.println("No se encontro un profesor con ese ID");
                             }
                             else{
-                                System.out.println("Nombre: "+ profesor.getNombre()+"   ID: "+ profesor.getId()+"   Correo: " +profesor.getCorreo()+"   Grado académico: " +profesor.getGrado()); 
+                                System.out.println("Nombre: "+ profesor.getNombre()+"\t\tID: "+ profesor.getId()+"\t\tCorreo: " +profesor.getCorreo()+"\t\tGrado académico: " +profesor.getGrado()); 
                             }
                             break;
 
                         case 3:
-                            grado= entrada.pedirGradoAcademico("Introduce el grado academico para listar esos profesores");
+                            grado= acceso.pedirGradoAcademico("Introduce el grado academico para listar esos profesores");
                             System.out.println(acceso.listarProfesoresPorGradoAcademico(grado)); 
                             break;
                         default:

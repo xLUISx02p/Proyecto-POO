@@ -41,7 +41,7 @@ public class GestorProfesor {
         String respuesta= "";
         for (Profesor profesor: listaProfesores){
             if (profesor.getGrado()==grado){
-                respuesta+= "Nombre: "+ profesor.getNombre()+"   ID: "+ profesor.getId()+"   Correo: " +profesor.getCorreo()+"   Grado académico: " +profesor.getGrado()+"\n";
+                respuesta+= "Nombre: "+ profesor.getNombre()+"\t\tID: "+ profesor.getId()+"\t\tCorreo: " +profesor.getCorreo()+"\t\tGrado académico: " +profesor.getGrado()+"\n";
             }
         }
         if (respuesta==""){
