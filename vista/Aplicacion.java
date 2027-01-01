@@ -13,12 +13,18 @@ public class Aplicacion {
         boolean menuGestores;
         int opcionPrincipal;
         int opcionProfesores;
+        int opcionEstudiantes;
+
 
         int idProfesor;
         String nombreProfesor;
         String correoProfesor;
         GradoAcademico grado;
         Profesor profesor;
+        int carneEstudiante;
+        String nombreEstudiante;
+        String correoEstudiante;
+
 
 
         menu=true;
@@ -39,15 +45,81 @@ public class Aplicacion {
 
             switch (opcionPrincipal) {
 
-                case 0:
-                    System.out.println("Adios");
-                    menu=false;
-                    break;
+            case 0:
+                System.out.println("Adios");
+                menu=false;
+                break;
 
-                case 1:
-                    System.out.println("p");
-                case 2:
-                    System.out.println("Hola");
+            case 1:
+                System.out.println("p");
+            case 2:
+                System.out.println("Hola");
+                menuGestores=true;
+                while (menuGestores) {
+                    System.out.println("-------Estas en el gestor de estudiantes-------");
+                    System.out.println();
+                    System.out.println("1 Para agregar un estudiante");
+                    System.out.println("2 Para buscar un estudiante por carne");
+                    System.out.println("3 Para buscar un estudiante por correo");
+                    System.out.println("4. para modificar el correo de un estudiante");
+                    System.out.println("5. para eliminar un estudiante");
+                    System.out.println("6. para listar todos los estudiantes");
+                    System.out.println("0 Para salir del gestor de estudiantes");
+                    System.out.println();
+                    opcionEstudiantes = acceso.pedirEntero("Introduce el numero de opcion que deseas usar: ");
+                    switch (opcionEstudiantes) {
+                        case 0:
+                            menuGestores = false;
+                            break;
+                        case 1:
+                            nombreEstudiante = acceso.pedirTexto("Introduce el nombre del estudiante: ");
+                            System.out.println();
+                            carneEstudiante = acceso.pedirEntero("Introduce el carne del estudiante: ");
+                            System.out.println();
+                            correoEstudiante = acceso.pedirTexto("Introduce el correo del estudiante: ");
+                            if (acceso.agregarEstudiante(carneEstudiante, nombreEstudiante, correoEstudiante)) {
+                                System.out.println("Se añadio al estudiante correctamente");
+                            } else {
+                                System.out.println("No se pudo añadir al estudiante (carné repetido o correo inválido)");
+                            }
+                            break;
+                        case 2:
+                            carneEstudiante = acceso.pedirEntero("Introduce el carne del estudiante para buscarlo: ");
+                            String resultadoBusquedaCarne = acceso.buscarEstudiante(carneEstudiante);
+                            System.out.println(resultadoBusquedaCarne);
+                            break;
+                        
+                        case 3:
+                            nombreEstudiante = acceso.pedirTexto("Introduce el nombre del estudiante para buscarlo: ");
+                            String resultadoBusquedaNombre = acceso.buscarEstudiante(nombreEstudiante);
+                            System.out.println(resultadoBusquedaNombre);
+                            break;
+                        case 4:
+                            carneEstudiante = acceso.pedirEntero("Introduce el carne del estudiante para modificar su correo: ");
+                            correoEstudiante = acceso.pedirTexto("Introduce el nuevo correo del estudiante: ");
+                            if (acceso.modificarCorreo(correoEstudiante, carneEstudiante)) {
+                                System.out.println("Correo modificado correctamente");
+                            } else {
+                                System.out.println("No se pudo modificar el correo (estudiante no encontrado)");
+                            }
+                            break;
+                        case 5:
+                            carneEstudiante = acceso.pedirEntero("Introduce el carne del estudiante para eliminarlo: ");
+                            if (acceso.eliminarEstudiante(carneEstudiante)) {
+                                System.out.println("Estudiante eliminado correctamente");
+                            } else {
+                                System.out.println("No se pudo eliminar el estudiante (estudiante no encontrado o correo invalido)");
+                            }
+                            break;
+                        case 6:
+                            String listaEstudiantes = acceso.mostrarEstudiantes();
+                            System.out.println(listaEstudiantes);
+                            break;
+                            
+                        }
+
+
+                    }
                     break;
                 case 3:
                     System.out.println();
