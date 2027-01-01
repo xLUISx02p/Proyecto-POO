@@ -11,6 +11,7 @@ public class Controlador {
     private GestorCursos cursos; 
     private GestorProfesor profesores;
     private GestorEntradas entrada;
+    private GestorEstudiante estudiantes;
 
     //Metodos
 
@@ -18,6 +19,7 @@ public class Controlador {
         cursos= new GestorCursos(); 
         profesores= new GestorProfesor();
         entrada= new GestorEntradas();
+        estudiantes= new GestorEstudiante();
     }    
 
     //metodos de entradas
@@ -67,4 +69,31 @@ public class Controlador {
     public String listarProfesoresPorGradoAcademico(GradoAcademico grado){
         return profesores.listarProfesoresPorGradoAcademico(grado);
     }
+
+    // metodos de estudiantes
+
+    public boolean agregarEstudiante(int carne, String nombre, String correo) {
+        return estudiantes.agregarEstudiante(carne, nombre, correo);
+    }
+
+    public String buscarEstudiante(int carne) {
+        return estudiantes.buscarEstudiante(carne);
+    }
+
+    public String buscarEstudiante(String nombre) {
+        return estudiantes.buscarEstudiante(nombre);
+    }
+
+    public boolean modificarCorreo(String correo, int carne) {
+        return estudiantes.modificarCorreo(correo, carne);
+    }
+
+    public boolean eliminarEstudiante(int carne) {
+        return estudiantes.eliminarEstudiante(carne);
+    }
+
+    public String mostrarEstudiantes() {
+        return estudiantes.listarEstudiantes();
+    }
+
 }
