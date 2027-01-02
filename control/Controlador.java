@@ -50,7 +50,18 @@ public class Controlador {
     public  String listarCursosConCreditos(int cantidad){
         return cursos.listarCursosConCreditos(cantidad);
     }
-
+    public boolean modificarNombreCurso(String nuevoNombre, String codigoCurso){
+        return cursos.modificarNombreCurso(nuevoNombre,codigoCurso);
+    }
+    public boolean eliminarCurso(String codigoCurso) {
+        return cursos.eliminarCurso(codigoCurso);
+    }
+    public Curso buscar(String texto){
+        return cursos.buscarCursos(texto);
+    }
+    public String listarCursosConCreditos(int menor, int mayor) {
+        return cursos.listarCursosConCreditos(menor,mayor);
+    }
     public String mostrarCursos(){
         return cursos.toString();
     }
