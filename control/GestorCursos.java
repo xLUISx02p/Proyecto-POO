@@ -23,7 +23,7 @@ public class GestorCursos {
     /*metodo para buscar un curso por el codigo
     entradas: codigoCurso(String)
     salidas:curso encontrado */
-    public Curso buscarCurso(String codigoCurso) {
+    public Curso buscar(String codigoCurso) {
         for (Curso curso : listaCursos) {
             if (curso.getCodigo().equals(codigoCurso)) {
                 return curso;
@@ -37,7 +37,7 @@ public class GestorCursos {
     
     */
     public boolean modificarNombreCurso(String nuevoNombre, String codigoCurso) {
-        Curso curso = buscarCurso(codigoCurso);
+        Curso curso = buscar(codigoCurso);
         if (curso != null) {
             curso.setNombre(nuevoNombre);
             return true;
@@ -51,7 +51,7 @@ public class GestorCursos {
     salidas: true, false 
     */
     public boolean modificarCreditosCurso(int nuevosCreditos, String codigoCurso) {
-        Curso curso = buscarCurso(codigoCurso);
+        Curso curso = buscar(codigoCurso);
         if (curso != null) {
             curso.setCreditos(nuevosCreditos);
             return true;
@@ -64,7 +64,7 @@ public class GestorCursos {
     salidas:true o false, se remueve desde la lista de los cursos el curso elegido
     */
     public boolean eliminarCurso(String codigoCurso) {
-        Curso curso = buscarCurso(codigoCurso);
+        Curso curso = buscar(codigoCurso);
         if (curso != null) {
             listaCursos.remove(curso);
             return true;
