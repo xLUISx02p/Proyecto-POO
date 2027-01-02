@@ -92,7 +92,7 @@ public class Controlador {
         return estudiantes.eliminarEstudiante(carne);
     }
 
-    public String mostrarEstudiantes() {
+    public String listarEstudiantes() {
         return estudiantes.listarEstudiantes();
     }
 
