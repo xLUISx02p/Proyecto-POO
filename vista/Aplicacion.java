@@ -112,7 +112,7 @@ public class Aplicacion {
                             }
                             break;
                         case 6:
-                            String listaEstudiantes = acceso.mostrarEstudiantes();
+                            String listaEstudiantes = acceso.listarEstudiantes();
                             System.out.println(listaEstudiantes);
                             break;
                             
