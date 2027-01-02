@@ -20,6 +20,11 @@ public class GestorEstudiante {
         } 
         Estudiante nuevo = new Estudiante(carne, nombre, correo);
         listaEstudiantes.add(nuevo);
+
+        if (nuevo.getCorreo() == null) {
+            listaEstudiantes.remove(nuevo);
+            return false;
+        }
         return true;
 
 
