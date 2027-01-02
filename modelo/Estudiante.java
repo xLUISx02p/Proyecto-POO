@@ -37,7 +37,7 @@ public class Estudiante {
     }
 
     public boolean setCorreo(String pCorreo) {
-        if (pCorreo != null && pCorreo.contains("@") && pCorreo.contains(".") && pCorreo.contains(" ")) {
+        if (pCorreo != null && pCorreo.contains("@") && pCorreo.contains(".") && !pCorreo.contains(" ")) {
             this.correo = pCorreo;
             return true;
         }
